@@ -222,7 +222,7 @@ const SEED_SERIAL_RECORDS = [
     relatedMotorSerial: null,
     requiresVerification: true,
     productStatus: 'ACTIVE',
-    notes: 'Pump range for 125-250/1100; overlaps with PEDJ 1000/10-150-150-12 - Option 2.'
+    notes: 'Pump range for 125-250/1100; overlaps with PEDJ 1000/11-150-150-12 - Option 2.'
   },
   {
     id: 's1-motor-7',
@@ -240,7 +240,7 @@ const SEED_SERIAL_RECORDS = [
     relatedMotorSerial: null,
     requiresVerification: false,
     productStatus: 'ACTIVE',
-    notes: 'Diesel motor range for PSD 125-250/1100; overlaps with PEDJ 1000/10-150-150-12 - Option 2.'
+    notes: 'Diesel motor range for PSD 125-250/1100; overlaps with PEDJ 1000/11-150-150-12 - Option 2.'
   },
   {
     id: 's1-motor-8',
@@ -258,17 +258,17 @@ const SEED_SERIAL_RECORDS = [
     relatedMotorSerial: null,
     requiresVerification: false,
     productStatus: 'ACTIVE',
-    notes: 'Electric motor range for PSM 125-250/1100; overlaps with PEDJ 1000/10-150-150-12 - Option 2.'
+    notes: 'Electric motor range for PSM 125-250/1100; overlaps with PEDJ 1000/11-150-150-12 - Option 2.'
   },
 
   // ==========================================================================
-  // GROUP: PEDJ 1000/10-150-150-12 - Option 2 (100-315/1100)
+  // GROUP: PEDJ 1000/11-150-150-12 - Option 2 (100-315/1100)
   // ==========================================================================
   {
     id: 's2-pump-1',
     shipmentId: 'ship-2',
-    productGroupId: 'pedj-pedj-750-10-150-150-12---option-2',
-    productGroupModel: 'PEDJ 1000/10-150-150-12 - Option 2',
+    productGroupId: 'pedj-pedj-1000-11-150-150-12---option-2',
+    productGroupModel: 'PEDJ 1000/11-150-150-12 - Option 2',
     productName: 'FIRE PUMP',
     serialType: 'PUMP',
     serialStart: '10004180',
@@ -285,8 +285,8 @@ const SEED_SERIAL_RECORDS = [
   {
     id: 's2-motor-1',
     shipmentId: 'ship-2',
-    productGroupId: 'pedj-pedj-750-10-150-150-12---option-2',
-    productGroupModel: 'PEDJ 1000/10-150-150-12 - Option 2',
+    productGroupId: 'pedj-pedj-1000-11-150-150-12---option-2',
+    productGroupModel: 'PEDJ 1000/11-150-150-12 - Option 2',
     productName: 'FIRE PUMP',
     serialType: 'MOTOR',
     serialStart: '11215045',
@@ -303,8 +303,8 @@ const SEED_SERIAL_RECORDS = [
   {
     id: 's2-motor-2',
     shipmentId: 'ship-2',
-    productGroupId: 'pedj-pedj-750-10-150-150-12---option-2',
-    productGroupModel: 'PEDJ 1000/10-150-150-12 - Option 2',
+    productGroupId: 'pedj-pedj-1000-11-150-150-12---option-2',
+    productGroupModel: 'PEDJ 1000/11-150-150-12 - Option 2',
     productName: 'FIRE PUMP',
     serialType: 'MOTOR',
     serialStart: '15005235',
@@ -563,6 +563,78 @@ const SEED_SERIAL_RECORDS = [
       driveOrigin: 'ITALY'
     },
     notes: 'Exact unit record: Diesel Fire Pump PSD 100-315/1100 (10004181) with 6102NT engine (11215045) and FPC-24-DC-24 panel.'
+  },
+
+  // ==========================================================================
+  // EXACT CIVIL DEFENSE TEST-REQUEST UNIT RECORDS (PEDJ 1000/11-150-150-12 - Option 2)
+  // ==========================================================================
+  {
+    id: 'jidran-unit-1-electric',
+    shipmentId: 'ship-2',
+    productGroupId: 'pedj-pedj-1000-11-150-150-12---option-2',
+    productGroupModel: 'PEDJ 1000/11-150-150-12 - Option 2',
+    productName: 'FIRE PUMP',
+    serialType: 'PUMP',
+    serialStart: '10004182',
+    serialEnd: '10004182',
+    isRange: false,
+    productModel: 'PSM 100-315/1100',
+    possibleModels: ['PSM 100-315/1100'],
+    relatedPumpSerial: '10004182',
+    relatedMotorSerial: '15005236',
+    requiresVerification: false,
+    productStatus: 'ACTIVE',
+    unitDetails: {
+      brand: 'THE HAMMER',
+      unitType: 'ELECTRIC FIRE PUMP',
+      pumpModel: 'PSM 100-315/1100',
+      pumpSerial: '10004182',
+      driveType: 'ELECTRIC_MOTOR',
+      driveModel: 'YE3-315S-2',
+      driveSerial: '15005236',
+      power: '150 HP',
+      controlPanelModel: 'FPC-24-DOL-380-110',
+      controlPanelOrigin: 'LS-KOREAN',
+      capacity: '1000 GPM',
+      pressure: '10 Bar',
+      pumpOrigin: 'ITALY',
+      driveOrigin: 'ITALY'
+    },
+    notes: 'Exact Civil Defense test-request unit: Electric Fire Pump PSM 100-315/1100 (10004182) with YE3-315S-2 motor (15005236) and FPC-24-DOL-380-110 panel.'
+  },
+  {
+    id: 'jidran-unit-2-diesel',
+    shipmentId: 'ship-2',
+    productGroupId: 'pedj-pedj-1000-11-150-150-12---option-2',
+    productGroupModel: 'PEDJ 1000/11-150-150-12 - Option 2',
+    productName: 'FIRE PUMP',
+    serialType: 'PUMP',
+    serialStart: '10004183',
+    serialEnd: '10004183',
+    isRange: false,
+    productModel: 'PSD 100-315/1100',
+    possibleModels: ['PSD 100-315/1100'],
+    relatedPumpSerial: '10004183',
+    relatedMotorSerial: '11215046',
+    requiresVerification: false,
+    productStatus: 'ACTIVE',
+    unitDetails: {
+      brand: 'THE HAMMER',
+      unitType: 'DIESEL FIRE PUMP',
+      pumpModel: 'PSD 100-315/1100',
+      pumpSerial: '10004183',
+      driveType: 'DIESEL_ENGINE',
+      driveModel: '6102NT',
+      driveSerial: '11215046',
+      power: '150 HP',
+      controlPanelModel: 'FPC-24-DC-24',
+      controlPanelOrigin: 'LS-KOREAN',
+      capacity: '1000 GPM',
+      pressure: '10 Bar',
+      pumpOrigin: 'ITALY',
+      driveOrigin: 'ITALY'
+    },
+    notes: 'Exact Civil Defense test-request unit: Diesel Fire Pump PSD 100-315/1100 (10004183) with 6102NT engine (11215046) and FPC-24-DC-24 panel.'
   }
 ];
 

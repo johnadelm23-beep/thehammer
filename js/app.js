@@ -684,21 +684,32 @@ function buildSerialUnitProductView(baseProduct, serialMatch) {
     ? `${u.controlPanelModel}${u.controlPanelOrigin ? ` (${u.controlPanelOrigin})` : ""}`
     : "-";
 
+  // For legacy Group A Makkawi pointer (750 GPM base group), keep Makkawi's independent 1000 GPM / 10 Bar view
+  if (baseProduct.id === "pedj-pedj-750-10-150-150-12---option-2") {
+    return {
+      ...baseProduct,
+      model: `${brand} • ${pumpModel}`,
+      qGpm: Number.isFinite(effectiveGpm) ? effectiveGpm : baseProduct.qGpm,
+      hBar: effectiveBar,
+      nameEN: `${isDiesel ? "Diesel Fire Pump" : "Electric Fire Pump"} ${pumpModel} (${u.capacity || `${effectiveGpm} GPM`} / ${u.pressure || `${effectiveBar} Bar`})`,
+      nameIT: `${isDiesel ? "Pompa Antincendio Diesel" : "Pompa Antincendio Elettrica"} ${pumpModel} (${u.capacity || `${effectiveGpm} GPM`} / ${u.pressure || `${effectiveBar} Bar`})`,
+      nameAR: `${isDiesel ? "مضخة حريق ديزل" : "مضخة حريق كهربائية"} ${pumpModel} (${u.capacity || `${effectiveGpm} GPM`} / ${u.pressure || `${effectiveBar} بار`})`,
+      descEN: `${brand} verified ${isDiesel ? "Diesel" : "Electric"} Fire Pump unit ${pumpModel} (${u.capacity || `${effectiveGpm} GPM`}, ${u.pressure || `${effectiveBar} Bar`}, ${u.pumpOrigin || "ITALY"}) with ${isDiesel ? "Diesel Engine" : "Electric Motor"} ${driveSummary} (${u.driveOrigin || "ITALY"}) and Control Panel ${panelSummary}.`,
+      descIT: `${brand} unità verificata ${isDiesel ? "Motopompa Antincendio Diesel" : "Elettropompa Antincendio"} ${pumpModel} (${u.capacity || `${effectiveGpm} GPM`}, ${u.pressure || `${effectiveBar} Bar`}, ${u.pumpOrigin || "ITALY"}) con ${isDiesel ? "Motore Diesel" : "Motore Elettrico"} ${driveSummary} (${u.driveOrigin || "ITALY"}) e Quadro di Controllo ${panelSummary}.`,
+      descAR: `وحدة ${brand} المعتمدة (${isDiesel ? "مضخة حريق ديزل" : "مضخة حريق كهربائية"}) موديل ${pumpModel} بقدرة ${u.capacity || `${effectiveGpm} GPM`} وضغط ${u.pressure || `${effectiveBar} بار`} (${u.pumpOrigin || "ITALY"}) مع ${isDiesel ? "محرك الديزل" : "الموتور الكهربائي"} ${driveSummary} (${u.driveOrigin || "ITALY"}) ولوحة التحكم ${panelSummary}.`,
+      electricPump: isDiesel ? "-" : `${pumpModel} / ${driveSummary}`,
+      dieselPump: isDiesel ? `${pumpModel} / ${driveSummary}` : "-",
+      jockeyPump: "-",
+      configuration: `${isDiesel ? "Diesel Engine Drive" : "Electric Motor Drive"} • Panel ${panelSummary}`,
+    };
+  }
+
+  // For Group B (PEDJ 1000/11-150-150-12 - Option 2) and other exact units, keep official Group model & specs
   return {
     ...baseProduct,
-    model: `${brand} • ${pumpModel}`,
-    qGpm: Number.isFinite(effectiveGpm) ? effectiveGpm : baseProduct.qGpm,
-    hBar: effectiveBar,
-    nameEN: `${isDiesel ? "Diesel Fire Pump" : "Electric Fire Pump"} ${pumpModel} (${u.capacity || `${effectiveGpm} GPM`} / ${u.pressure || `${effectiveBar} Bar`})`,
-    nameIT: `${isDiesel ? "Pompa Antincendio Diesel" : "Pompa Antincendio Elettrica"} ${pumpModel} (${u.capacity || `${effectiveGpm} GPM`} / ${u.pressure || `${effectiveBar} Bar`})`,
-    nameAR: `${isDiesel ? "مضخة حريق ديزل" : "مضخة حريق كهربائية"} ${pumpModel} (${u.capacity || `${effectiveGpm} GPM`} / ${u.pressure || `${effectiveBar} بار`})`,
-    descEN: `${brand} verified ${isDiesel ? "Diesel" : "Electric"} Fire Pump unit ${pumpModel} (${u.capacity || `${effectiveGpm} GPM`}, ${u.pressure || `${effectiveBar} Bar`}, ${u.pumpOrigin || "ITALY"}) with ${isDiesel ? "Diesel Engine" : "Electric Motor"} ${driveSummary} (${u.driveOrigin || "ITALY"}) and Control Panel ${panelSummary}.`,
-    descIT: `${brand} unità verificata ${isDiesel ? "Motopompa Antincendio Diesel" : "Elettropompa Antincendio"} ${pumpModel} (${u.capacity || `${effectiveGpm} GPM`}, ${u.pressure || `${effectiveBar} Bar`}, ${u.pumpOrigin || "ITALY"}) con ${isDiesel ? "Motore Diesel" : "Motore Elettrico"} ${driveSummary} (${u.driveOrigin || "ITALY"}) e Quadro di Controllo ${panelSummary}.`,
-    descAR: `وحدة ${brand} المعتمدة (${isDiesel ? "مضخة حريق ديزل" : "مضخة حريق كهربائية"}) موديل ${pumpModel} بقدرة ${u.capacity || `${effectiveGpm} GPM`} وضغط ${u.pressure || `${effectiveBar} بار`} (${u.pumpOrigin || "ITALY"}) مع ${isDiesel ? "محرك الديزل" : "الموتور الكهربائي"} ${driveSummary} (${u.driveOrigin || "ITALY"}) ولوحة التحكم ${panelSummary}.`,
-    electricPump: isDiesel ? "-" : `${pumpModel} / ${driveSummary}`,
-    dieselPump: isDiesel ? `${pumpModel} / ${driveSummary}` : "-",
-    jockeyPump: "-",
-    configuration: `${isDiesel ? "Diesel Engine Drive" : "Electric Motor Drive"} • Panel ${panelSummary}`,
+    descEN: `${baseProduct.descEN} Verified unit: ${isDiesel ? "Diesel Pump" : "Electric Pump"} ${pumpModel} with ${isDiesel ? "Diesel Engine" : "Electric Motor"} ${driveSummary} (${u.driveOrigin || "ITALY"}) and Control Panel ${panelSummary}.`,
+    descIT: `${baseProduct.descIT} Unità verificata: ${isDiesel ? "Pompa Diesel" : "Pompa Elettrica"} ${pumpModel} con ${isDiesel ? "Motore Diesel" : "Motore Elettrico"} ${driveSummary} (${u.driveOrigin || "ITALY"}) e Quadro di Controllo ${panelSummary}.`,
+    descAR: `${baseProduct.descAR} الوحدة المعتمدة: ${isDiesel ? "مضخة الديزل" : "المضخة الكهربائية"} ${pumpModel} مع ${isDiesel ? "محرك الديزل" : "الموتور الكهربائي"} ${driveSummary} (${u.driveOrigin || "ITALY"}) ولوحة التحكم ${panelSummary}.`,
   };
 }
 
@@ -848,8 +859,12 @@ function renderProductCardHtml(p, options = {}) {
     const jockeyLabel = window.i18n ? window.i18n.t("catalog.jockeyPumpLabel", "Jockey Pump") : "Jockey Pump";
     const configLabel = window.i18n ? window.i18n.t("catalog.configurationLabel", "Configuration") : "Configuration";
 
-    const modelHighlight = serialMatch.productModel
-      ? `<span class="serial-match-chip font-mono spec-val-ltr">${serialMatch.productModel}</span>`
+    const chipLabel =
+      serialMatch.serialType === "Motor" && serialMatch.unitDetails?.driveModel
+        ? `${serialMatch.unitDetails.driveModel} • ${serialMatch.productModel || ""}`.replace(/\s*•\s*$/, "")
+        : serialMatch.productModel;
+    const modelHighlight = chipLabel
+      ? `<span class="serial-match-chip font-mono spec-val-ltr">${chipLabel}</span>`
       : (Array.isArray(serialMatch.possibleModels) && serialMatch.possibleModels.length > 0
           ? `<span class="serial-match-chip font-mono spec-val-ltr">${serialMatch.possibleModels.join(" / ")}</span>`
           : "");
@@ -1048,15 +1063,16 @@ function renderCatalog() {
     }
     if (!matchesAvail) return false;
 
-    // Search query matches
+    // Search query matches (normalize en-dash and hyphen for ranges like 10–11)
     if (searchVal) {
+      const normalizedSearch = searchVal.replace(/–/g, "-");
       const targetSearchable =
-        `${p.model} ${p.qGpm} gpm ${p.hBar} bar ${p.electricPump} ${p.dieselPump} ${p.jockeyPump} ${p.configuration}`.toLowerCase();
-      const cleanVal = searchVal.replace(/\s+/g, "");
+        `${p.model} ${p.qGpm} gpm ${p.hBar} bar ${p.electricPump} ${p.dieselPump} ${p.jockeyPump} ${p.configuration}`.toLowerCase().replace(/–/g, "-");
+      const cleanVal = normalizedSearch.replace(/\s+/g, "");
       const cleanTarget = targetSearchable.replace(/\s+/g, "");
 
       const isMatch =
-        targetSearchable.includes(searchVal) || cleanTarget.includes(cleanVal);
+        targetSearchable.includes(normalizedSearch) || cleanTarget.includes(cleanVal);
       if (!isMatch) return false;
     }
 

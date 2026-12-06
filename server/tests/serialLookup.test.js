@@ -141,7 +141,7 @@ test.after(async () => {
 test('All linked productGroupId values exist in js/store.js without modifying existing products', () => {
   const storeSource = fs.readFileSync(path.join(__dirname, '..', '..', 'js', 'store.js'), 'utf8');
   const uniqueGroupIds = [...new Set(SEED_SERIAL_RECORDS.map((r) => r.productGroupId))];
-  assert.equal(uniqueGroupIds.length, 8);
+  assert.equal(uniqueGroupIds.length, 9);
   for (const gid of uniqueGroupIds) {
     assert.ok(storeSource.includes(`id: "${gid}"`), `Missing group in js/store.js: ${gid}`);
   }
@@ -198,7 +198,7 @@ test('3. Inclusive range boundaries (first and last numbers) across all 8 groups
     ['50026449', 'pedj-pedj-500-8-75-75-5-5---option-2'],
     ['75039042', 'pedj-pedj-750-8-100-99-10---option-2'],
     ['10025898', 'pedj-pedj-750-8-100-99-10---option-2'],
-    ['10004195', 'pedj-pedj-750-10-150-150-12---option-2'],
+    ['10004195', 'pedj-pedj-1000-11-150-150-12---option-2'],
     ['12500805', 'pedj-pedj-1250-8-180-170---option-2'],
     ['11015008', 'pedj-pedj-1250-8-180-170---option-2'],
     ['12501011', 'pedj-pedj-1000-10-220-225-15---option-2'],
@@ -237,7 +237,7 @@ test('5. Duplicate/overlapping serial numbers return ALL matching existing produ
   assert.equal(pumpOverlap.body.hasOverlaps, true);
   assert.deepEqual(
     pumpOverlap.body.results.map((r) => r.productGroupId).sort(),
-    ['pedj-pedj-1000-8-150-150-12---option-2', 'pedj-pedj-750-10-150-150-12---option-2'].sort()
+    ['pedj-pedj-1000-11-150-150-12---option-2', 'pedj-pedj-1000-8-150-150-12---option-2'].sort()
   );
 
   // Overlapping Motor PSD in broad range: 11215047
@@ -298,6 +298,35 @@ test('5b. Exact individual units (10004180/15005235 & 10004181/11215045) resolve
   const cardNum = await request('GET', '/api/v1/serials/lookup?serial=28201160103052');
   assert.equal(cardNum.status, 200);
   assert.equal(cardNum.body.count, 0);
+
+  // Exact Civil Defense test-request units (10004182/15005236 & 10004183/11215046 -> Group B PEDJ 1000/11-150-150-12 - Option 2)
+  for (const [serial, expectedType] of [['10004182', 'Pump'], ['15005236', 'Motor']]) {
+    const res = await request('GET', `/api/v1/serials/lookup?serial=${serial}`);
+    assert.equal(res.status, 200);
+    assert.equal(res.body.count, 1);
+    const r = res.body.results[0];
+    assert.equal(r.productGroupId, 'pedj-pedj-1000-11-150-150-12---option-2');
+    assert.equal(r.serialType, expectedType);
+    assert.equal(r.productModel, 'PSM 100-315/1100');
+    assert.equal(r.relatedPumpSerial, '10004182');
+    assert.equal(r.relatedMotorSerial, '15005236');
+    assert.equal(r.unitDetails.driveModel, 'YE3-315S-2');
+    assert.equal(r.unitDetails.controlPanelModel, 'FPC-24-DOL-380-110');
+  }
+
+  for (const [serial, expectedType] of [['10004183', 'Pump'], ['11215046', 'Motor']]) {
+    const res = await request('GET', `/api/v1/serials/lookup?serial=${serial}`);
+    assert.equal(res.status, 200);
+    assert.equal(res.body.count, 1);
+    const r = res.body.results[0];
+    assert.equal(r.productGroupId, 'pedj-pedj-1000-11-150-150-12---option-2');
+    assert.equal(r.serialType, expectedType);
+    assert.equal(r.productModel, 'PSD 100-315/1100');
+    assert.equal(r.relatedPumpSerial, '10004183');
+    assert.equal(r.relatedMotorSerial, '11215046');
+    assert.equal(r.unitDetails.driveModel, '6102NT');
+    assert.equal(r.unitDetails.controlPanelModel, 'FPC-24-DC-24');
+  }
 });
 
 test('6. Admin endpoints require JWT auth and support CRUD + CSV/XLSX import cleanly', async () => {

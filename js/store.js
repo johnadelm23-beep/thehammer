@@ -1285,23 +1285,23 @@ const SEED_DATA = {
     },
     {
       id: "pedj-pedj-750-10-150-150-12---option-2",
-      model: "PEDJ 1000/10-150-150-12 - Option 2",
+      model: "PEDJ 750/10-150-150-12 - Option 2",
       brandId: "b-hammer",
       categoryId: "cat-ff",
-      nameEN: "Fire Pump System PEDJ 1000/10-150-150-12 - Option 2",
-      nameIT: "Gruppo Pompe Antincendio PEDJ 1000/10-150-150-12 - Option 2",
-      nameAR: "مجموعة مضخات الحريق PEDJ 1000/10-150-150-12 - Option 2",
+      nameEN: "Fire Pump System PEDJ 750/10-150-150-12 - Option 2",
+      nameIT: "Gruppo Pompe Antincendio PEDJ 750/10-150-150-12 - Option 2",
+      nameAR: "مجموعة مضخات الحريق PEDJ 750/10-150-150-12 - Option 2",
       descEN:
-        "Industrial Fire Pump System configuration PEDJ 1000/10-150-150-12 - Option 2. Features high-performance PSM 100-315/1100 150HP electric drive, PSD 100-315/1100 150HP diesel engine backup, and PVT(S) 20-10 15HP jockey pressure maintenance pump.",
+        "Industrial Fire Pump System configuration PEDJ 750/10-150-150-12 - Option 2. Features high-performance PSM 100-315/750 150HP electric drive, PSD 100-315/750 150HP diesel engine backup, and PVT(S) 20-10 15HP jockey pressure maintenance pump.",
       descIT:
-        "Gruppo Pompe Antincendio Industriale modello PEDJ 1000/10-150-150-12 - Option 2. Dotato di azionamento elettrico PSM 100-315/1100 150HP, azionamento diesel PSD 100-315/1100 150HP e pompa jockey PVT(S) 20-10 15HP.",
+        "Gruppo Pompe Antincendio Industriale modello PEDJ 750/10-150-150-12 - Option 2. Dotato di azionamento elettrico PSM 100-315/750 150HP, azionamento diesel PSD 100-315/750 150HP e pompa jockey PVT(S) 20-10 15HP.",
       descAR:
-        "نظام مضخات مكافحة الحريق الصناعي موديل PEDJ 1000/10-150-150-12 - Option 2. يحتوي على مضخة كهربائية PSM 100-315/1100 150HP، مضخة ديزل احتياطية PSD 100-315/1100 150HP، ومضخة جوكي PVT(S) 20-10 15HP للحفاظ على الضغط.",
+        "نظام مضخات مكافحة الحريق الصناعي موديل PEDJ 750/10-150-150-12 - Option 2. يحتوي على مضخة كهربائية PSM 100-315/750 150HP، مضخة ديزل احتياطية PSD 100-315/750 150HP، ومضخة جوكي PVT(S) 20-10 15HP للحفاظ على الضغط.",
       image: "images/PEDJ-System.jpg",
-      qGpm: 1000,
+      qGpm: 750,
       hBar: "10",
-      electricPump: "PSM 100-315/1100 150HP",
-      dieselPump: "PSD 100-315/1100 150HP",
+      electricPump: "PSM 100-315/750 150HP",
+      dieselPump: "PSD 100-315/750 150HP",
       jockeyPump: "PVT(S) 20-10 15HP",
       configuration: "Separate Coupled Electric + SS304 Jockey",
       active: true,
@@ -1327,6 +1327,30 @@ const SEED_DATA = {
       electricPump: "PSM 125-250/1100 150HP",
       dieselPump: "PSD 125-250/1100 150HP",
       jockeyPump: "PVT(S) 32-60 15HP",
+      configuration: "Separate Coupled Electric + SS304 Jockey",
+      active: true,
+      featured: false,
+    },
+    {
+      id: "pedj-pedj-1000-11-150-150-12---option-2",
+      model: "PEDJ 1000/11-150-150-12 - Option 2",
+      brandId: "b-hammer",
+      categoryId: "cat-ff",
+      nameEN: "Fire Pump System PEDJ 1000/11-150-150-12 - Option 2",
+      nameIT: "Gruppo Pompe Antincendio PEDJ 1000/11-150-150-12 - Option 2",
+      nameAR: "مجموعة مضخات الحريق PEDJ 1000/11-150-150-12 - Option 2",
+      descEN:
+        "Industrial Fire Pump System configuration PEDJ 1000/11-150-150-12 - Option 2. Features high-performance PSM 100-315/1100 150HP electric drive, PSD 100-315/1100 150HP diesel engine backup, and PVT(S) 20-10 15HP jockey pressure maintenance pump.",
+      descIT:
+        "Gruppo Pompe Antincendio Industriale modello PEDJ 1000/11-150-150-12 - Option 2. Dotato di azionamento elettrico PSM 100-315/1100 150HP, azionamento diesel PSD 100-315/1100 150HP e pompa jockey PVT(S) 20-10 15HP.",
+      descAR:
+        "نظام مضخات مكافحة الحريق الصناعي موديل PEDJ 1000/11-150-150-12 - Option 2. يحتوي على مضخة كهربائية PSM 100-315/1100 150HP، مضخة ديزل احتياطية PSD 100-315/1100 150HP، ومضخة جوكي PVT(S) 20-10 15HP للحفاظ على الضغط.",
+      image: "images/PEDJ-System.jpg",
+      qGpm: 1000,
+      hBar: "10–11",
+      electricPump: "PSM 100-315/1100 150HP",
+      dieselPump: "PSD 100-315/1100 150HP",
+      jockeyPump: "PVT(S) 20-10 15HP",
       configuration: "Separate Coupled Electric + SS304 Jockey",
       active: true,
       featured: false,
@@ -1824,24 +1848,39 @@ class HammerStore {
       // Sync products
       let products = this.getProducts();
       let prodsChanged = false;
+      // Remove obsolete misnamed PEDJ 1000/10-150-150-12 record if present in cached LocalStorage
+      const beforeFilterLen = Array.isArray(products) ? products.length : 0;
+      if (Array.isArray(products)) {
+        products = products.filter(
+          (p) =>
+            p.id === "pedj-pedj-750-10-150-150-12---option-2" ||
+            !String(p.model || "").includes("PEDJ 1000/10-150-150-12"),
+        );
+        if (products.length !== beforeFilterLen) prodsChanged = true;
+      }
+
       if (!products || products.length < SEED_DATA.products.length) {
         products = [...SEED_DATA.products];
         prodsChanged = true;
       } else {
-        SEED_DATA.products.forEach((sp) => {
+        SEED_DATA.products.forEach((sp, seedIdx) => {
           const existing = products.find((p) => p.id === sp.id);
           if (!existing) {
-            products.push(sp);
+            products.splice(Math.min(seedIdx, products.length), 0, { ...sp });
             prodsChanged = true;
           } else {
             if (
-              sp.id === "pedj-pedj-750-10-150-150-12---option-2" &&
+              (sp.id === "pedj-pedj-750-10-150-150-12---option-2" ||
+                sp.id === "pedj-pedj-1000-11-150-150-12---option-2") &&
               (existing.model !== sp.model ||
                 existing.qGpm !== sp.qGpm ||
+                existing.hBar !== sp.hBar ||
                 existing.electricPump !== sp.electricPump ||
-                existing.dieselPump !== sp.dieselPump)
+                existing.dieselPump !== sp.dieselPump ||
+                existing.jockeyPump !== sp.jockeyPump ||
+                existing.configuration !== sp.configuration)
             ) {
-              ["model", "nameEN", "nameIT", "nameAR", "descEN", "descIT", "descAR", "qGpm", "hBar", "electricPump", "dieselPump"].forEach((field) => {
+              ["model", "nameEN", "nameIT", "nameAR", "descEN", "descIT", "descAR", "qGpm", "hBar", "electricPump", "dieselPump", "jockeyPump", "configuration"].forEach((field) => {
                 existing[field] = sp[field];
               });
               prodsChanged = true;
@@ -2035,7 +2074,7 @@ class HammerStore {
     const catalogs = this.getCatalogs();
     const q = Number(product.qGpm);
     const barTokens = String(product.hBar ?? "")
-      .split(/[-/]/)
+      .split(/[-–/]/)
       .map((s) => s.trim())
       .filter(Boolean);
 
