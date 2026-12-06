@@ -266,8 +266,8 @@ const CATEGORY_IMAGES = {
   "cat-centrifugal": "images/Centrifugal-Pumps.png",
   "end-suction-pumps": "images/end-section-pumb.jpg",
   "cat-end-suction": "images/end-section-pumb.jpg",
-  "vertical-multistage-pumps": "images/Vertical-Multistage-Pumps.png",
-  "cat-vertical-multistage": "images/Vertical-Multistage-Pumps.png",
+  "vertical-multistage-pumps": "images/Vertical Multistage Pumps.png",
+  "cat-vertical-multistage": "images/Vertical Multistage Pumps.png",
   "electric-pumps": "images/Electric-Pumps.png",
   "cat-electric": "images/Electric-Pumps.png",
   "diesel-pumps": "images/PSD-Diesel-Pump.jpeg",
@@ -1432,7 +1432,7 @@ function openProductDetail(productId, preserveFocus = false, unitViewKey = null)
   if (p.configuration.includes("Separate Coupled")) {
     electricImg = "images/PSM-Electric-Pump.jpg";
   }
-  const dieselImg = "images/PSD-Diesel-Pump.jpg";
+  const dieselImg = "images/PSD-Diesel-Pump.jpeg";
   let jockeyImg = "images/PV-Jockey-Pump.jpg"; // Configuration 1 default
   if (p.configuration.includes("SS304 Jockey")) {
     jockeyImg = "images/PVTS-Jockey-Pump.jpg";
@@ -1497,7 +1497,7 @@ function openProductDetail(productId, preserveFocus = false, unitViewKey = null)
   const emailBtn = document.getElementById("detailEmailBtn") || document.getElementById("detailWhatsAppBtn");
   if (emailBtn) {
     emailBtn.onclick = () => {
-      openEmailInquiry(p.id);
+      openEmailInquiry(p.id, window.currentDetailUnitViewKey || null);
     };
   }
 

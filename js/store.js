@@ -90,7 +90,7 @@ const SEED_DATA = {
       slug: "vertical-multistage-pumps",
       filterTag: "vertical-multistage",
       icon: "bar-chart-2",
-      image: "images/Vertical-Multistage-Pumps.png",
+      image: "images/Vertical Multistage Pumps.png",
       nameEN: "Vertical Multistage Pumps",
       nameIT: "Pompe Multistadio Verticali",
       nameAR: "مضخات رأسية متعددة المراحل",
@@ -1809,6 +1809,10 @@ class HammerStore {
                 catsChanged = true;
               }
             });
+            if (categories[idx].image === "images/Vertical-Multistage-Pumps.png" && sc.image) {
+              categories[idx].image = sc.image;
+              catsChanged = true;
+            }
           }
         });
       }
@@ -2030,20 +2034,26 @@ class HammerStore {
     if (!product) return [];
     const catalogs = this.getCatalogs();
     const q = Number(product.qGpm);
+    const barTokens = String(product.hBar ?? "")
+      .split(/[-/]/)
+      .map((s) => s.trim())
+      .filter(Boolean);
 
-    // Specialized catalogs matching this product capacity (GPM)
-    const specializedMatches = catalogs.filter((c) => !c.isMainFallback && c.gpm === q);
+    // Priority 1: Exact GPM + pressure dedicated catalog match
+    const exactMatches = catalogs.filter(
+      (c) =>
+        !c.isMainFallback &&
+        c.gpm === q &&
+        c.pressureBar !== null &&
+        c.pressureBar !== undefined &&
+        barTokens.includes(String(c.pressureBar))
+    );
 
-    if (specializedMatches.length > 0) {
-      // Sort by pressureBar (placing unknown / null last)
-      return specializedMatches.sort((a, b) => {
-        if (a.pressureBar === null) return 1;
-        if (b.pressureBar === null) return -1;
-        return a.pressureBar - b.pressureBar;
-      });
+    if (exactMatches.length > 0) {
+      return exactMatches.sort((a, b) => a.pressureBar - b.pressureBar);
     }
 
-    // Fallback: If group/product has no specialized catalog, return master catalog
+    // Priority 2: Fallback to official General Fire Pump Catalog when no dedicated match exists
     const mainCatalog = catalogs.find((c) => c.isMainFallback || c.id === "cat-pdf-main" || c.filename === "THEHAMMER Fire Pumbs.pdf");
     return mainCatalog ? [mainCatalog] : [];
   }

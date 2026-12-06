@@ -3,7 +3,7 @@
  * Precaching, Offline Fallback, Background Sync, and Push Notification Handling
  */
 
-const CACHE_NAME = "thehammer-pwa-v14";
+const CACHE_NAME = "thehammer-pwa-v15";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
